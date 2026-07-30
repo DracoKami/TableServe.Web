@@ -9,6 +9,7 @@ import CategoryEditPage from "./categories/CategoryEditPage";
 import MenuItemsPage from "./menuItems/MenuItemsPage";
 import MenuItemCreatePage from "./menuItems/MenuItemCreatePage";
 import MenuItemEditPage from "./menuItems/MenuItemEditPage";
+import MenuItemDetailPage from "./menuItems/MenuItemDetailPage";
 import OrdersPage from "./orders/OrdersPage";
 import OrderDetailPage from "./orders/OrderDetailPage";
 import StaffPage from "./staff/StaffPage";
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
     errorElement: <ErrorPage />,
     children: [
       { path: "categories/detail/:id", element: <CategoryDetailPage /> },
+      { path: "menuitems/detail/:id", element: <MenuItemDetailPage /> },
       { path: "menuitems/create", element: <MenuItemCreatePage /> },
       { path: "categories/create", element: <CategoryCreatePage /> },
       { path: "categories/edit/:id", element: <CategoryEditPage /> },
