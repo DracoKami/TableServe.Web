@@ -2,10 +2,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import CategoryDetailPage from "./categories/CategoryDetailPage";
 import MenuItemsPage from "./menuItems/MenuItemsPage";
 import MenuItemCreatePage from "./menuItems/MenuItemCreatePage";
 import MenuItemEditPage from "./menuItems/MenuItemEditPage";
 import OrdersPage from "./orders/OrdersPage";
+import OrderDetailPage from "./orders/OrderDetailPage";
 import StaffPage from "./staff/StaffPage";
 import StaffCreatePage from "./staff/StaffCreatePage";
 import StaffEditPage from "./staff/StaffEditPage";
@@ -17,11 +19,13 @@ const router = createBrowserRouter([
     element: <Layout />,
     errorElement: <ErrorPage />,
     children: [
+      { path: "categories/detail/:id", element: <CategoryDetailPage /> },
+      { path: "menuitems/create", element: <MenuItemCreatePage /> },
       { path: "menuitems", element: <MenuItemsPage /> },
+      { path: "menuitems/edit/:id", element: <MenuItemEditPage /> },
+      { path: "orders/detail/:id", element: <OrderDetailPage /> },
       { path: "orders", element: <OrdersPage /> },
       { path: "staff", element: <StaffPage /> },
-      { path: "menuitems/create", element: <MenuItemCreatePage /> },
-      { path: "menuitems/edit/:id", element: <MenuItemEditPage /> },
       { path: "staff/create", element: <StaffCreatePage /> },
       { path: "staff/edit/:id", element: <StaffEditPage /> },
     ],
