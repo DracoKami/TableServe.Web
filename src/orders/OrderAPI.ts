@@ -1,16 +1,42 @@
-import { IOrder } from "./IOrder";
+import { type IOrder } from "./IOrder";
 
-const url = "http://localhost:5135/api/orders";
+const url = "http://localhost:5135/api/orders"; // Adjust port if needed
 
 export const orderAPI = {
-  list(status?: string): Promise<IOrder[]> {
+  async list(status?: string): Promise<IOrder[]> {
     const query = status ? `?status=${status}` : "";
-    return fetch(`${url}${query}`).then((response) => response.json());
+    const response = await fetch(`${url}${query}`);
+    return response.json();
   },
-  delete(id: number) {
-    return fetch(`${url}/${id}`, { method: "DELETE" });
+
+  async find(id: number): Promise<IOrder> {
+    const response = await fetch(`${url}/${id}`);
+    return response.json();
   },
-  find(id: number): Promise<IOrder> {
-    return fetch(`${url}/${id}`).then((response) => response.json());
+
+  async delete(id: number): Promise<void> {
+    await fetch(`${url}/${id}`, {
+      method: "DELETE",
+    });
+  },
+
+  startPreparing(id: number) {
+    return fetch(`${url}/${id}/startpreparing`, { method: "PUT" });
+  },
+
+  markReady(id: number) {
+    return fetch(`${url}/${id}/markready`, { method: "PUT" });
+  },
+
+  markServed(id: number) {
+    return fetch(`${url}/${id}/markserved`, { method: "PUT" });
+  },
+
+  cancel(id: number, cancellationReason: string) {
+    return fetch(`${url}/${id}/cancel`, {
+      method: "PUT",
+      body: JSON.stringify(cancellationReason),
+      headers: { "Content-Type": "application/json" },
+    });
   },
 };

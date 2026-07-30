@@ -3,6 +3,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import CategoryDetailPage from "./categories/CategoryDetailPage";
+import CategoriesPage from "./categories/CategoriesPage";
+import CategoryCreatePage from "./categories/CategoryCreatePage";
+import CategoryEditPage from "./categories/CategoryEditPage";
 import MenuItemsPage from "./menuItems/MenuItemsPage";
 import MenuItemCreatePage from "./menuItems/MenuItemCreatePage";
 import MenuItemEditPage from "./menuItems/MenuItemEditPage";
@@ -21,6 +24,8 @@ const router = createBrowserRouter([
     children: [
       { path: "categories/detail/:id", element: <CategoryDetailPage /> },
       { path: "menuitems/create", element: <MenuItemCreatePage /> },
+      { path: "categories/create", element: <CategoryCreatePage /> },
+      { path: "categories/edit/:id", element: <CategoryEditPage /> },
       { path: "menuitems", element: <MenuItemsPage /> },
       { path: "menuitems/edit/:id", element: <MenuItemEditPage /> },
       { path: "orders/detail/:id", element: <OrderDetailPage /> },
@@ -28,6 +33,7 @@ const router = createBrowserRouter([
       { path: "staff", element: <StaffPage /> },
       { path: "staff/create", element: <StaffCreatePage /> },
       { path: "staff/edit/:id", element: <StaffEditPage /> },
+      { path: "categories", element: <CategoriesPage /> },
     ],
   },
 ]);

@@ -1,4 +1,4 @@
-// src/AppNav.tsx  (provided — copy as-is)
+// src/AppNav.tsx
 import { Link, useLocation } from "react-router-dom";
 import Nav from "react-bootstrap/Nav";
 import bootstrapIcons from "./assets/bootstrap-icons.svg";
@@ -27,14 +27,21 @@ function AppNav() {
         </Nav.Link>
       </Nav.Item>
       <Nav.Item as="li">
-  <Nav.Link eventKey="/staff" as={Link} to="/staff">
-    <svg className="bi pe-none me-2" width={16} height={16} fill="currentColor">
-      <use xlinkHref={`${bootstrapIcons}#people`} />
-    </svg>
-    Staff
-  </Nav.Link>
-</Nav.Item>
-      {/* Categories, Staff — add these Nav.Items as those pages get built */}
+        <Nav.Link eventKey="/staff" as={Link} to="/staff">
+          <svg className="bi pe-none me-2" width={16} height={16} fill="currentColor">
+            <use xlinkHref={`${bootstrapIcons}#people`} />
+          </svg>
+          Staff
+        </Nav.Link>
+      </Nav.Item>
+      <Nav.Item as="li">
+        <Nav.Link eventKey="/categories" as={Link} to="/categories">
+          <svg className="bi pe-none me-2" width={16} height={16} fill="currentColor">
+            <use xlinkHref={`${bootstrapIcons}#tags`} />
+          </svg>
+          Categories
+        </Nav.Link>
+      </Nav.Item>
     </Nav>
   );
 }

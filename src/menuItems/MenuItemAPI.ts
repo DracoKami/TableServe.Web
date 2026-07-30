@@ -26,6 +26,12 @@ export const menuItemAPI = {
       headers: { "Content-Type": "application/json" },
     }).then((response) => response.json());
   },
+
+  delete(id: number): Promise<void> {
+    return fetch(`${url}/${id}`, {
+      method: "DELETE",
+    }).then(() => undefined);
+  },
 };
 
 export default menuItemAPI;

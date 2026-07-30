@@ -111,6 +111,12 @@ main {
   z-index: 1;
 }
 
+/* Elevates any card above its neighbors whenever its dropdown menu opens */
+.card:has(.dropdown .show) {
+  z-index: 10;
+  position: relative;
+}
+
 .list .card:hover {
   background-color: var(--bs-tertiary-bg);
   transform: scale(1.025);
