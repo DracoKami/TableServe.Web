@@ -87,7 +87,7 @@ function OrderItemForm() {
             })}
             className={`form-select ${errors?.menuItemId && "is-invalid"}`}
           >
-            <option value="0">Select…</option>
+            <option value="">Select…</option>
             {menuItems.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}

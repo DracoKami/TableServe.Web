@@ -26,17 +26,14 @@ function OrderDetailPage() {
 
   // Delete Item Modal State
   const [itemToDelete, setItemToDelete] = useState<IOrderItem | undefined>(undefined);
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
-  const handleShowDeleteItemModal = (orderItem: IOrderItem) => {
-    setItemToDelete(orderItem);
-    setIsDeleteOpen(true);
-  };
+const handleShowDeleteItemModal = (orderItem: IOrderItem) => {
+  setItemToDelete(orderItem);
+};
 
-  const handleCloseDeleteItemModal = () => {
-    setItemToDelete(undefined);
-    setIsDeleteOpen(false);
-  };
+const handleCloseDeleteItemModal = () => {
+  setItemToDelete(undefined);
+};
 
   const handleConfirmDeleteItem = async () => {
     if (!itemToDelete?.id || !order?.id) return;

@@ -1,8 +1,7 @@
-// src/staff/StaffCard.tsx
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
 import bootstrapIcons from "../assets/bootstrap-icons.svg";
-import { type IStaff } from "./IStaff";
+import { IStaff } from "./IStaff";
 import { staffAPI } from "./StaffAPI";
 import { formatPhoneNumber } from "../utility/formatUtilities";
 
