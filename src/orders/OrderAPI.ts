@@ -39,4 +39,10 @@ export const orderAPI = {
       headers: { "Content-Type": "application/json" },
     });
   },
+  
+  async deleteOrderItem(orderId: number, orderItemId: number): Promise<void> {
+    await fetch(`${url}/${orderId}/orderitems/${orderItemId}`, {
+      method: "DELETE",
+    });
+  },
 };

@@ -38,7 +38,7 @@ function MenuItemsPage() {
     <section className="content container-fluid px-4 py-4">
       <div className="d-flex justify-content-between pb-4 mb-4 border-bottom border-2">
         <h2>Menu Items</h2>
-        <Link to="/menuitems/create" className="btn btn-primary">
+        <Link to="/menuitems/create" className="btn btn-primary d-inline-flex align-items-center justify-content-center">
           Add Menu Item
         </Link>
       </div>

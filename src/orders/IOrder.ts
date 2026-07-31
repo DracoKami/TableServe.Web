@@ -1,4 +1,5 @@
 import { IStaff } from "../staff/IStaff";
+import { IOrderItem } from "./IOrderItem"
 
 export interface IOrder {
   id: number | undefined;
@@ -10,4 +11,5 @@ export interface IOrder {
   staffId: number | undefined;
   staff?: IStaff;
   cancellationReason?: string | undefined;
+  orderItems?: IOrderItem[];
 }

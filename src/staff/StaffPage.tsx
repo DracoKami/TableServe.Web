@@ -21,7 +21,6 @@ export default function StaffPage() {
     }
   }
 
-  // Removes deleted staff member from state immediately
   function removeStaff(deletedStaff: IStaff) {
     setStaff((prevStaff) => prevStaff.filter((s) => s.id !== deletedStaff.id));
   }
@@ -30,7 +29,7 @@ export default function StaffPage() {
     loadStaff();
   }, []);
 
-  // Generates 12 skeleton card placeholders
+  // skeleton card placeholders
   const staffCardSkeletons = Array.from(Array(12), (_v, i) => (
     <StaffCardSkeleton key={i} />
   ));
@@ -40,7 +39,7 @@ export default function StaffPage() {
     <section className="content container-fluid px-4 py-4">
       <div className="d-flex justify-content-between pb-4 mb-4 border-bottom border-2">
         <h2>Staff</h2>
-        <Link to="/staff/create" className="btn btn-primary">
+        <Link to="/staff/create" className="btn btn-primary d-inline-flex align-items-center justify-content-center">
           Add New Staff Member
         </Link>
       </div>
