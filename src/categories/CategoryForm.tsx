@@ -7,26 +7,33 @@ function CategoryForm() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  const emptyCategory: ICategory = {
-    id: undefined,
-    name: "",
-    sortOrder: 0,
-  };
-
   const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ICategory>({
-    defaultValues: async () => {
-      if (!id) {
-        return emptyCategory;
-      } else {
-        const category = await categoryAPI.find(Number(id));
-        return category;
-      }
-    },
-  });
+  register,
+  handleSubmit,
+  formState: { errors },
+} = useForm<ICategory>({
+  defaultValues: async () => {
+    if (!id) {
+      // 1. Fetch current categories to find max sort order
+      const categories = await categoryAPI.list();
+
+      // 2. Extract sort orders (fallback to [0] if no categories exist yet)
+      const sortOrders = categories.map((c) => c.sortOrder ?? 0);
+      const maxSortOrder = sortOrders.length > 0 ? Math.max(...sortOrders) : 0;
+
+      // 3. Return default with max + 1
+      return {
+        id: undefined,
+        name: "",
+        sortOrder: maxSortOrder + 1,
+      };
+    } else {
+      // Fetch existing category for editing
+      const category = await categoryAPI.find(Number(id));
+      return category;
+    }
+  },
+});
 
   const save: SubmitHandler<ICategory> = async (category) => {
     try {

@@ -1,4 +1,3 @@
-// src/orders/OrderDetailPage.tsx
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Modal } from "react-bootstrap";
@@ -9,6 +8,7 @@ import { IOrderItem } from "./IOrderItem";
 import { orderItemAPI } from "./OrderItemAPI";
 import { orderAPI } from "./OrderAPI";
 import { getTextBackgroundByStatus, money } from "../utility/formatUtilities";
+import { useStaffContext } from "../App";
 
 interface ICancelForm {
   cancellationReason: string | undefined;
@@ -18,6 +18,10 @@ function OrderDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [order, setOrder] = useState<IOrder | undefined>(undefined);
   const [loading, setLoading] = useState(false);
+  const { staff } = useStaffContext();
+
+  const isOwnOrder = order?.staffId === staff?.id;
+  const canCancel = isOwnOrder || staff?.isManager;
 
   // Cancel Modal State
   const [isCancelOpen, setIsCancelOpen] = useState(false);
@@ -25,21 +29,22 @@ function OrderDetailPage() {
   const closeCancel = () => setIsCancelOpen(false);
 
   // Delete Item Modal State
-  const [itemToDelete, setItemToDelete] = useState<IOrderItem | undefined>(undefined);
+  const [itemToDelete, setItemToDelete] = useState<IOrderItem | undefined>(
+    undefined
+  );
 
-const handleShowDeleteItemModal = (orderItem: IOrderItem) => {
-  setItemToDelete(orderItem);
-};
+  const handleShowDeleteItemModal = (orderItem: IOrderItem) => {
+    setItemToDelete(orderItem);
+  };
 
-const handleCloseDeleteItemModal = () => {
-  setItemToDelete(undefined);
-};
+  const handleCloseDeleteItemModal = () => {
+    setItemToDelete(undefined);
+  };
 
   const handleConfirmDeleteItem = async () => {
     if (!itemToDelete?.id || !order?.id) return;
     try {
       setLoading(true);
-      // Call your orderAPI or orderItemAPI delete method here
       await orderItemAPI.delete(itemToDelete.id);
       handleCloseDeleteItemModal();
       await loadOrder();
@@ -210,7 +215,11 @@ const handleCloseDeleteItemModal = () => {
               <button className="btn btn-primary" onClick={markReady}>
                 Mark Ready
               </button>
-              <button className="btn btn-outline-danger" onClick={openCancel}>
+              <button
+                className="btn btn-outline-danger"
+                onClick={openCancel}
+                disabled={!canCancel}
+              >
                 Cancel Order
               </button>
             </>
