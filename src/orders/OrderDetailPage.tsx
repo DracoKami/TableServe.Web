@@ -203,7 +203,21 @@ function OrderDetailPage() {
 
       {/* Heading Row with Conditional Status-Driven Buttons */}
       <div className="d-flex justify-content-between pb-4 mb-4 border-bottom border-2">
-        <h2>Order #{order?.id ?? ""}</h2>
+<div className="d-flex align-items-center gap-3">
+          <h2>Order #{order?.id ?? ""}</h2>
+          {order && (
+            <Link
+              to={`/orders/edit/${order.id}`}
+              className="btn btn-outline-secondary btn-sm"
+              title="Edit Order"
+            >
+              <svg className="bi pe-none" width={16} height={16} fill="currentColor">
+                <use xlinkHref={`${bootstrapIcons}#pencil`} />
+              </svg>
+            </Link>
+          )}
+        </div>
+
         <div className="d-flex justify-content-end gap-2">
           {order?.status === "PLACED" && (
             <button className="btn btn-primary" onClick={startPreparing}>

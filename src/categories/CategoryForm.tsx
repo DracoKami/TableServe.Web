@@ -1,77 +1,73 @@
-import { useForm, SubmitHandler } from "react-hook-form";
+// src/categories/CategoryForm.tsx
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { useForm, SubmitHandler } from "react-hook-form";
+import toast from "react-hot-toast";
+import bootstrapIcons from "../assets/bootstrap-icons.svg";
 import { type ICategory } from "./ICategory";
 import { categoryAPI } from "./CategoryAPI";
 
+const emptyCategory: ICategory = {
+  id: undefined,
+  name: "",
+  sortOrder: 0, // 👈 Added default sortOrder
+};
+
 function CategoryForm() {
-  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { id } = useParams<{ id: string }>();
 
   const {
-  register,
-  handleSubmit,
-  formState: { errors },
-} = useForm<ICategory>({
-  defaultValues: async () => {
-    if (!id) {
-      // 1. Fetch current categories to find max sort order
-      const categories = await categoryAPI.list();
-
-      // 2. Extract sort orders (fallback to [0] if no categories exist yet)
-      const sortOrders = categories.map((c) => c.sortOrder ?? 0);
-      const maxSortOrder = sortOrders.length > 0 ? Math.max(...sortOrders) : 0;
-
-      // 3. Return default with max + 1
-      return {
-        id: undefined,
-        name: "",
-        sortOrder: maxSortOrder + 1,
-      };
-    } else {
-      // Fetch existing category for editing
-      const category = await categoryAPI.find(Number(id));
-      return category;
-    }
-  },
-});
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ICategory>({
+    defaultValues: async () => {
+      if (!id) return emptyCategory;
+      return await categoryAPI.find(Number(id));
+    },
+  });
 
   const save: SubmitHandler<ICategory> = async (category) => {
     try {
       if (!category.id) {
         await categoryAPI.post(category);
+        toast.success("Category created successfully.");
       } else {
         await categoryAPI.put(category);
+        toast.success("Category updated successfully.");
       }
       navigate("/categories");
-    } catch (error) {
-      console.error("Failed to save category:", error);
+    } catch (error: any) {
+      toast.error(error.message || "Failed to save category.");
+      console.error("Error saving category:", error);
     }
   };
 
   return (
-    <form className="form w-50" onSubmit={handleSubmit(save)}>
+    <form className="w-50" onSubmit={handleSubmit(save)}>
       <div className="card p-4">
         <h5 className="card-title mb-4">
-          <strong>{id ? "Edit Category" : "New Category"}</strong>
+          <strong>Category Details</strong>
         </h5>
 
-        {/* Name Field */}
+        {/* Category Name */}
         <div className="mb-3">
           <label htmlFor="name" className="form-label">
-            Name
+            Category Name
           </label>
           <input
             id="name"
             type="text"
             {...register("name", {
-              required: "Name is required",
+              required: "Category name is required",
+              maxLength: { value: 50, message: "Name is too long" },
             })}
             className={`form-control ${errors?.name && "is-invalid"}`}
           />
           <div className="invalid-feedback">{errors?.name?.message}</div>
         </div>
 
-        {/* Sort Order Field */}
+        {/* Sort Order */}
         <div className="mb-3">
           <label htmlFor="sortOrder" className="form-label">
             Sort Order
@@ -88,13 +84,21 @@ function CategoryForm() {
           <div className="invalid-feedback">{errors?.sortOrder?.message}</div>
         </div>
 
-        {/* Buttons */}
+        {/* Action Buttons */}
         <div className="d-flex justify-content-end gap-2 mt-4">
           <Link to="/categories" className="btn btn-outline-primary">
             Cancel
           </Link>
           <button type="submit" className="btn btn-primary">
-            Save
+            <svg
+              className="bi pe-none me-2"
+              width={16}
+              height={16}
+              fill="#FFFFFF"
+            >
+              <use xlinkHref={`${bootstrapIcons}#save`} />
+            </svg>
+            Save category
           </button>
         </div>
       </div>

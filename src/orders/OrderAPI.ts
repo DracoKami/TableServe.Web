@@ -14,6 +14,26 @@ export const orderAPI = {
     return response.json();
   },
 
+  async post(order: IOrder): Promise<IOrder> {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order),
+    });
+    if (!response.ok) throw new Error("Failed to create order");
+    return response.json();
+  },
+
+  async put(order: IOrder): Promise<IOrder> {
+    const response = await fetch(`${url}/${order.id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order),
+    });
+    if (!response.ok) throw new Error("Failed to update order");
+    return response.json();
+  },
+
   async delete(id: number): Promise<void> {
     await fetch(`${url}/${id}`, {
       method: "DELETE",
@@ -39,10 +59,12 @@ export const orderAPI = {
       headers: { "Content-Type": "application/json" },
     });
   },
-  
+
   async deleteOrderItem(orderId: number, orderItemId: number): Promise<void> {
     await fetch(`${url}/${orderId}/orderitems/${orderItemId}`, {
       method: "DELETE",
     });
   },
 };
+
+export default orderAPI;

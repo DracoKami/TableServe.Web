@@ -1,6 +1,6 @@
 // src/orders/OrdersPage.tsx
 import { useEffect, useState, SyntheticEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { type IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
 import OrderRow from "./OrderRow";
@@ -26,10 +26,15 @@ function OrdersPage() {
     setSearchParams({ status: (event.target as HTMLSelectElement).value });
   }
 
-  return (
-    <section className="content container-fluid px-4 py-4">
-      <h2 className="pb-4 mb-4 border-bottom border-2">Orders</h2>
-      <section className="list bg-body-tertiary p-4 rounded-4">
+return (
+  <section className="content container-fluid px-4 py-4">
+    {/* --- REPLACE / UPDATE THIS HEADING BLOCK --- */}
+    <div className="d-flex justify-content-between align-items-center mb-4">
+      <h2>Orders</h2>
+      <Link to="/orders/create" className="btn btn-primary">
+        Add Order
+      </Link>
+    </div>
         {/* ✅ Nested <option> tags inside <select> */}
         <select
           id="status"
@@ -65,7 +70,6 @@ function OrdersPage() {
           </tbody>
         </table>
       </section>
-    </section>
   );
 }
 

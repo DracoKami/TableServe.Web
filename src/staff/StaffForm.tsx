@@ -1,6 +1,7 @@
 // src/staff/StaffForm.tsx
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useForm, SubmitHandler } from "react-hook-form";
+import toast from "react-hot-toast";
 import bootstrapIcons from "../assets/bootstrap-icons.svg";
 import { type IStaff } from "./IStaff";
 import { staffAPI } from "./StaffAPI";
@@ -36,11 +37,14 @@ function StaffForm() {
     try {
       if (!staff.id) {
         await staffAPI.post(staff);
+        toast.success("Staff member created successfully.");
       } else {
         await staffAPI.put(staff);
+        toast.success("Staff profile updated successfully.");
       }
       navigate("/staff");
-    } catch (error) {
+    } catch (error: any) {
+      toast.error(error.message || "Failed to save staff member.");
       console.error("Error saving staff:", error);
     }
   };
