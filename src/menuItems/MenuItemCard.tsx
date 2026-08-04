@@ -28,7 +28,7 @@ function MenuItemCard({ menuItem, onRemove }: IMenuItemCardProps) {
             className="btn btn-light border-0 p-1"
             style={{ background: "none" }}
           >
-            <svg className="bi pe-none" width={20} height={20} fill="#007AFF">
+            <svg className="bi pe-none" width={20} height={20} fill="#fd7e14">
               <use xlinkHref={`${bootstrapIcons}#three-dots-vertical`} />
             </svg>
           </Dropdown.Toggle>
@@ -54,9 +54,12 @@ function MenuItemCard({ menuItem, onRemove }: IMenuItemCardProps) {
                     onRemove(menuItem.id); // Pass just the ID
                     toast.success("Successfully deleted.");
                   } catch (error: any) {
-                    toast.error(error.message || "Failed to delete menu item.", {
-                      duration: 6000,
-                    });
+                    toast.error(
+                      error.message || "Failed to delete menu item.",
+                      {
+                        duration: 6000,
+                      },
+                    );
                   }
                 }
               }}

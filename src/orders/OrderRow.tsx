@@ -43,7 +43,7 @@ function OrderRow({ order, onRemove }: IOrderRowProps) {
             className="btn btn-light"
             style={{ background: "none", border: "none" }}
           >
-            <svg className="bi pe-none" width={20} height={20} fill="#007AFF">
+            <svg className="bi pe-none" width={20} height={20} fill="#fd7e14">
               <use xlinkHref={`${bootstrapIcons}#three-dots-vertical`} />
             </svg>
           </Dropdown.Toggle>
@@ -69,10 +69,9 @@ function OrderRow({ order, onRemove }: IOrderRowProps) {
                     onRemove(order.id);
                     toast.success("Successfully deleted.");
                   } catch (error: any) {
-                    toast.error(
-                      error.message || "Failed to delete order.",
-                      { duration: 6000 }
-                    );
+                    toast.error(error.message || "Failed to delete order.", {
+                      duration: 6000,
+                    });
                   }
                 }
               }}

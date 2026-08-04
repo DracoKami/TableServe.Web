@@ -28,7 +28,7 @@ function StaffCard({ staffMember, onRemove }: IStaffCardProps) {
             className="btn btn-light border-0 p-1"
             style={{ background: "none" }}
           >
-            <svg className="bi pe-none" width={20} height={20} fill="#007AFF">
+            <svg className="bi pe-none" width={20} height={20} fill="#fd7e14">
               <use xlinkHref={`${bootstrapIcons}#three-dots-vertical`} />
             </svg>
           </Dropdown.Toggle>
@@ -43,7 +43,9 @@ function StaffCard({ staffMember, onRemove }: IStaffCardProps) {
               onClick={async (event) => {
                 event.preventDefault();
                 if (
-                  confirm("Are you sure you want to delete this staff member?") &&
+                  confirm(
+                    "Are you sure you want to delete this staff member?",
+                  ) &&
                   staffMember.id
                 ) {
                   try {
@@ -53,7 +55,7 @@ function StaffCard({ staffMember, onRemove }: IStaffCardProps) {
                   } catch (error: any) {
                     toast.error(
                       error.message || "Failed to delete staff member.",
-                      { duration: 6000 }
+                      { duration: 6000 },
                     );
                   }
                 }
