@@ -1,24 +1,25 @@
+// src/staff/StaffCard.tsx
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 import bootstrapIcons from "../assets/bootstrap-icons.svg";
-import { IStaff } from "./IStaff";
+import { type IStaff } from "./IStaff";
 import { staffAPI } from "./StaffAPI";
-import { formatPhoneNumber } from "../utility/formatUtilities";
 
 interface IStaffCardProps {
-  staff: IStaff;
-  onRemove: (staff: IStaff) => void;
+  staffMember: IStaff;
+  onRemove: (id: number) => void;
 }
 
-function StaffCard({ staff, onRemove }: IStaffCardProps) {
+function StaffCard({ staffMember, onRemove }: IStaffCardProps) {
   return (
     <div className="card p-4" style={{ width: "23rem" }}>
       <div className="d-flex justify-content-between align-items-start">
         <div className="d-flex flex-column gap-1">
           <span className="fs-4 fw-medium">
-            {staff.firstName} {staff.lastName}
+            {staffMember.firstName} {staffMember.lastName}
           </span>
-          <span className="text-secondary">@{staff.username}</span>
+          <span className="text-secondary small">{staffMember.username}</span>
         </div>
 
         {/* 3-dots Action Dropdown */}
@@ -33,7 +34,7 @@ function StaffCard({ staff, onRemove }: IStaffCardProps) {
           </Dropdown.Toggle>
 
           <Dropdown.Menu>
-            <Dropdown.Item as={Link} to={`/staff/edit/${staff.id}`}>
+            <Dropdown.Item as={Link} to={`/staff/edit/${staffMember.id}`}>
               Edit
             </Dropdown.Item>
             <Dropdown.Item
@@ -41,9 +42,20 @@ function StaffCard({ staff, onRemove }: IStaffCardProps) {
               href="#"
               onClick={async (event) => {
                 event.preventDefault();
-                if (confirm("Delete this staff member?") && staff.id) {
-                  await staffAPI.delete(staff.id);
-                  onRemove(staff);
+                if (
+                  confirm("Are you sure you want to delete this staff member?") &&
+                  staffMember.id
+                ) {
+                  try {
+                    await staffAPI.delete(staffMember.id);
+                    onRemove(staffMember.id);
+                    toast.success("Successfully deleted.");
+                  } catch (error: any) {
+                    toast.error(
+                      error.message || "Failed to delete staff member.",
+                      { duration: 6000 }
+                    );
+                  }
                 }
               }}
             >
@@ -51,20 +63,6 @@ function StaffCard({ staff, onRemove }: IStaffCardProps) {
             </Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown>
-      </div>
-
-      {/* Phone and Email */}
-      <div className="d-flex flex-column gap-1 mt-2 text-body-secondary small">
-        {staff.phone && <span>{formatPhoneNumber(staff.phone)}</span>}
-        {staff.email && <span>{staff.email}</span>}
-      </div>
-
-      {/* Role Badges */}
-      <div className="d-flex gap-2 mt-3">
-        {staff.isManager && (
-          <span className="badge text-bg-primary">Manager</span>
-        )}
-        {staff.isAdmin && <span className="badge text-bg-dark">Admin</span>}
       </div>
     </div>
   );

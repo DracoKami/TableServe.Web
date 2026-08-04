@@ -1,6 +1,7 @@
 // src/orders/OrderRow.tsx
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 import bootstrapIcons from "../assets/bootstrap-icons.svg";
 import { type IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
@@ -8,7 +9,7 @@ import { getTextBackgroundByStatus } from "../utility/formatUtilities";
 
 interface IOrderRowProps {
   order: IOrder;
-  onRemove: (order: IOrder) => void;
+  onRemove: (id: number) => void;
 }
 
 function OrderRow({ order, onRemove }: IOrderRowProps) {
@@ -20,7 +21,6 @@ function OrderRow({ order, onRemove }: IOrderRowProps) {
         {order.notes || "—"}
       </td>
       <td>
-        {/* ✅ getTextBackgroundByStatus is used here to set badge color */}
         <span className={`badge ${getTextBackgroundByStatus(order.status)}`}>
           {order.status}
         </span>
@@ -53,17 +53,26 @@ function OrderRow({ order, onRemove }: IOrderRowProps) {
               View
             </Dropdown.Item>
             <Dropdown.Item as={Link} to={`/orders/edit/${order.id}`}>
-        Edit
-      </Dropdown.Item>
+              Edit
+            </Dropdown.Item>
             <Dropdown.Item
               as="a"
               href="#"
               onClick={async (event) => {
                 event.preventDefault();
-                if (confirm("Are you sure you want to delete this order?")) {
-                  if (order.id) {
+                if (
+                  confirm("Are you sure you want to delete this order?") &&
+                  order.id
+                ) {
+                  try {
                     await orderAPI.delete(order.id);
-                    onRemove(order); // Notify parent component to update UI state
+                    onRemove(order.id);
+                    toast.success("Successfully deleted.");
+                  } catch (error: any) {
+                    toast.error(
+                      error.message || "Failed to delete order.",
+                      { duration: 6000 }
+                    );
                   }
                 }
               }}

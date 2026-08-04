@@ -1,52 +1,58 @@
 // src/staff/StaffAPI.ts
 import { type IStaff } from "./IStaff";
+import { BASE_URL, checkStatus, parseJSON } from "../utility/fetchUtilities";
 
-const url = "http://localhost:5135/api/Staff"; // Adjust port/URL if needed
+const url = `${BASE_URL}/staff`;
 
 export const staffAPI = {
-  async list(): Promise<IStaff[]> {
-    const response = await fetch(url);
-    return response.json();
+  list(): Promise<IStaff[]> {
+    return fetch(url)
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  async find(id: number): Promise<IStaff> {
-    const response = await fetch(`${url}/${id}`);
-    return response.json();
+  find(id: number): Promise<IStaff> {
+    return fetch(`${url}/${id}`)
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  async findByAccount(username: string, password: string): Promise<IStaff> {
+  findByAccount(username: string, password: string): Promise<IStaff> {
     return fetch(`${url}/login`, {
       method: "POST",
       body: JSON.stringify({ username, password }),
       headers: { "Content-Type": "application/json" },
-    }).then((response) => {
-      if (!response.ok) throw new Error("Login failed"); // wrong credentials → reject
-      return response.json();
-    });
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  async post(staff: IStaff): Promise<IStaff> {
-    const response = await fetch(url, {
+  post(staff: IStaff): Promise<IStaff> {
+    return fetch(url, {
       method: "POST",
       body: JSON.stringify(staff),
       headers: { "Content-Type": "application/json" },
-    });
-    return response.json();
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  async put(staff: IStaff): Promise<IStaff> {
-    const response = await fetch(`${url}/${staff.id}`, {
+  put(staff: IStaff): Promise<IStaff> {
+    return fetch(`${url}/${staff.id}`, {
       method: "PUT",
       body: JSON.stringify(staff),
       headers: { "Content-Type": "application/json" },
-    });
-    return response.json();
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  async delete(id: number): Promise<void> {
-    await fetch(`${url}/${id}`, {
+  delete(id: number): Promise<void> {
+    return fetch(`${url}/${id}`, {
       method: "DELETE",
-    });
+    })
+      .then(checkStatus)
+      .then(() => undefined);
   },
 };
 

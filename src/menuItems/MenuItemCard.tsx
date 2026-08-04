@@ -1,13 +1,14 @@
 // src/menuItems/MenuItemCard.tsx
 import Dropdown from "react-bootstrap/Dropdown";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 import bootstrapIcons from "../assets/bootstrap-icons.svg";
 import { type IMenuItem } from "./IMenuItem";
 import { menuItemAPI } from "./MenuItemAPI";
 
 interface IMenuItemCardProps {
   menuItem: IMenuItem;
-  onRemove: (menuItem: IMenuItem) => void;
+  onRemove: (id: number) => void; // Updated parameter to number
 }
 
 function MenuItemCard({ menuItem, onRemove }: IMenuItemCardProps) {
@@ -42,12 +43,21 @@ function MenuItemCard({ menuItem, onRemove }: IMenuItemCardProps) {
             <Dropdown.Item
               as="a"
               href="#"
-              onClick={(event) => {
+              onClick={async (event) => {
                 event.preventDefault();
-                if (confirm("Delete this menu item?") && menuItem.id) {
-                  menuItemAPI.delete(menuItem.id).then(() => {
-                    onRemove(menuItem);
-                  });
+                if (
+                  confirm("Are you sure you want to delete this menu item?") &&
+                  menuItem.id
+                ) {
+                  try {
+                    await menuItemAPI.delete(menuItem.id);
+                    onRemove(menuItem.id); // Pass just the ID
+                    toast.success("Successfully deleted.");
+                  } catch (error: any) {
+                    toast.error(error.message || "Failed to delete menu item.", {
+                      duration: 6000,
+                    });
+                  }
                 }
               }}
             >

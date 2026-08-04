@@ -1,7 +1,8 @@
 // src/orders/OrdersPage.tsx
 import { useEffect, useState, SyntheticEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { type IOrder } from "./IOrder";
+import toast from "react-hot-toast";
+import { IOrder } from "./IOrder";
 import { orderAPI } from "./OrderAPI";
 import OrderRow from "./OrderRow";
 
@@ -10,12 +11,16 @@ function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   async function loadOrders() {
-    const data = await orderAPI.list(searchParams.get("status") ?? undefined);
-    setOrders(data);
+    try {
+      const data = await orderAPI.list(searchParams.get("status") ?? undefined);
+      setOrders(data);
+    } catch (error: any) {
+      toast.error(error.message || "Failed to load orders.", { duration: 6000 });
+    }
   }
 
-  function removeOrder(order: IOrder) {
-    setOrders(orders.filter((o) => o.id !== order.id));
+  function removeOrder(deletedId: number) {
+    setOrders((prevOrders) => prevOrders.filter((o) => o.id !== deletedId));
   }
 
   useEffect(() => {
@@ -26,50 +31,49 @@ function OrdersPage() {
     setSearchParams({ status: (event.target as HTMLSelectElement).value });
   }
 
-return (
-  <section className="content container-fluid px-4 py-4">
-    {/* --- REPLACE / UPDATE THIS HEADING BLOCK --- */}
-    <div className="d-flex justify-content-between align-items-center mb-4">
-      <h2>Orders</h2>
-      <Link to="/orders/create" className="btn btn-primary">
-        Add Order
-      </Link>
-    </div>
-        {/* ✅ Nested <option> tags inside <select> */}
-        <select
-          id="status"
-          className="form-select w-auto mb-3"
-          value={searchParams.get("status") ?? ""}
-          onChange={handleStatusChange}
-        >
-          <option value="">All</option>
-          <option value="PLACED">Placed</option>
-          <option value="PREPARING">Preparing</option>
-          <option value="READY">Ready</option>
-          <option value="SERVED">Served</option>
-          <option value="CANCELLED">Cancelled</option>
-        </select>
+  return (
+    <section className="content container-fluid px-4 py-4">
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <h2>Orders</h2>
+        <Link to="/orders/create" className="btn btn-primary">
+          Add Order
+        </Link>
+      </div>
 
-        <table className="table table-hover w-100 rounded-4">
-          <thead>
-            <tr>
-              <th scope="col">Order #</th>
-              <th scope="col">Table</th>
-              <th scope="col">Notes</th>
-              <th scope="col">Status</th>
-              <th scope="col">Total</th>
-              <th scope="col">Staff</th>
-              <th scope="col">Ordered At</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((order) => (
-              <OrderRow key={order.id} order={order} onRemove={removeOrder} />
-            ))}
-          </tbody>
-        </table>
-      </section>
+      <select
+        id="status"
+        className="form-select w-auto mb-3"
+        value={searchParams.get("status") ?? ""}
+        onChange={handleStatusChange}
+      >
+        <option value="">All</option>
+        <option value="PLACED">Placed</option>
+        <option value="PREPARING">Preparing</option>
+        <option value="READY">Ready</option>
+        <option value="SERVED">Served</option>
+        <option value="CANCELLED">Cancelled</option>
+      </select>
+
+      <table className="table table-hover w-100 rounded-4">
+        <thead>
+          <tr>
+            <th scope="col">Order #</th>
+            <th scope="col">Table</th>
+            <th scope="col">Notes</th>
+            <th scope="col">Status</th>
+            <th scope="col">Total</th>
+            <th scope="col">Staff</th>
+            <th scope="col">Ordered At</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {orders.map((order) => (
+            <OrderRow key={order.id} order={order} onRemove={removeOrder} />
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }
 

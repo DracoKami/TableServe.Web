@@ -1,26 +1,42 @@
 import { IOrderItem } from "./IOrderItem";
+import { BASE_URL, checkStatus, parseJSON } from "../utility/fetchUtilities";
 
-const url = "http://localhost:5135/api/orderitems";
+const url = `${BASE_URL}/orderitems`;
 
 export const orderItemAPI = {
   find(id: number): Promise<IOrderItem> {
-    return fetch(`${url}/${id}`).then((r) => r.json());
+    return fetch(`${url}/${id}`)
+      .then(checkStatus)
+      .then(parseJSON);
   },
+
   post(orderItem: IOrderItem): Promise<IOrderItem> {
     return fetch(url, {
       method: "POST",
-      body: JSON.stringify(orderItem),
       headers: { "Content-Type": "application/json" },
-    }).then((r) => r.json());
+      body: JSON.stringify(orderItem),
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
-  put(orderItem: IOrderItem) {
+
+  put(orderItem: IOrderItem): Promise<IOrderItem> {
     return fetch(`${url}/${orderItem.id}`, {
       method: "PUT",
-      body: JSON.stringify(orderItem),
       headers: { "Content-Type": "application/json" },
-    });
+      body: JSON.stringify(orderItem),
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
-  delete(id: number) {
-    return fetch(`${url}/${id}`, { method: "DELETE" });
+
+  delete(id: number): Promise<void> {
+    return fetch(`${url}/${id}`, {
+      method: "DELETE",
+    })
+      .then(checkStatus)
+      .then(() => undefined);
   },
 };
+
+export default orderItemAPI;

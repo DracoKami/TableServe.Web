@@ -1,69 +1,80 @@
 import { type IOrder } from "./IOrder";
+import { BASE_URL, checkStatus, parseJSON } from "../utility/fetchUtilities";
 
-const url = "http://localhost:5135/api/orders"; // Adjust port if needed
+const url = `${BASE_URL}/orders`;
 
 export const orderAPI = {
-  async list(status?: string): Promise<IOrder[]> {
+  list(status?: string): Promise<IOrder[]> {
     const query = status ? `?status=${status}` : "";
-    const response = await fetch(`${url}${query}`);
-    return response.json();
+    return fetch(`${url}${query}`).then(checkStatus).then(parseJSON);
   },
 
-  async find(id: number): Promise<IOrder> {
-    const response = await fetch(`${url}/${id}`);
-    return response.json();
+  find(id: number): Promise<IOrder> {
+    return fetch(`${url}/${id}`).then(checkStatus).then(parseJSON);
   },
 
-  async post(order: IOrder): Promise<IOrder> {
-    const response = await fetch(url, {
+  post(order: IOrder): Promise<IOrder> {
+    return fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(order),
-    });
-    if (!response.ok) throw new Error("Failed to create order");
-    return response.json();
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  async put(order: IOrder): Promise<IOrder> {
-    const response = await fetch(`${url}/${order.id}`, {
+  put(order: IOrder): Promise<IOrder> {
+    return fetch(`${url}/${order.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(order),
-    });
-    if (!response.ok) throw new Error("Failed to update order");
-    return response.json();
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  async delete(id: number): Promise<void> {
-    await fetch(`${url}/${id}`, {
+  delete(id: number): Promise<void> {
+    return fetch(`${url}/${id}`, {
       method: "DELETE",
-    });
+    })
+      .then(checkStatus)
+      .then(() => undefined);
   },
 
-  startPreparing(id: number) {
-    return fetch(`${url}/${id}/startpreparing`, { method: "PUT" });
+  startPreparing(id: number): Promise<IOrder> {
+    return fetch(`${url}/${id}/startpreparing`, { method: "PUT" })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  markReady(id: number) {
-    return fetch(`${url}/${id}/markready`, { method: "PUT" });
+  markReady(id: number): Promise<IOrder> {
+    return fetch(`${url}/${id}/markready`, { method: "PUT" })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  markServed(id: number) {
-    return fetch(`${url}/${id}/markserved`, { method: "PUT" });
+  markServed(id: number): Promise<IOrder> {
+    return fetch(`${url}/${id}/markserved`, { method: "PUT" })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  cancel(id: number, cancellationReason: string) {
+  cancel(id: number, cancellationReason: string): Promise<IOrder> {
     return fetch(`${url}/${id}/cancel`, {
       method: "PUT",
-      body: JSON.stringify(cancellationReason),
       headers: { "Content-Type": "application/json" },
-    });
+      body: JSON.stringify(cancellationReason),
+    })
+      .then(checkStatus)
+      .then(parseJSON);
   },
 
-  async deleteOrderItem(orderId: number, orderItemId: number): Promise<void> {
-    await fetch(`${url}/${orderId}/orderitems/${orderItemId}`, {
+  deleteOrderItem(orderId: number, orderItemId: number): Promise<void> {
+    return fetch(`${url}/${orderId}/orderitems/${orderItemId}`, {
       method: "DELETE",
-    });
+    })
+      .then(checkStatus)
+      .then(() => undefined);
   },
 };
 
