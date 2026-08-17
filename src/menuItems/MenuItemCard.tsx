@@ -8,7 +8,7 @@ import { menuItemAPI } from "./MenuItemAPI";
 
 interface IMenuItemCardProps {
   menuItem: IMenuItem;
-  onRemove: (id: number) => void; // Updated parameter to number
+  onRemove: (id: number) => void; 
 }
 
 function MenuItemCard({ menuItem, onRemove }: IMenuItemCardProps) {
@@ -20,6 +20,9 @@ function MenuItemCard({ menuItem, onRemove }: IMenuItemCardProps) {
           <span className="text-secondary small">
             ${menuItem.price ? menuItem.price.toFixed(2) : "0.00"}
           </span>
+          <div className="badge bg-secondary text-white">
+            {menuItem.category?.name}
+          </div>
         </div>
 
         {/* 3-dots Action Dropdown */}
